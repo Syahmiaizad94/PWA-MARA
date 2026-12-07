@@ -33,7 +33,7 @@ export default function Register() {
       password: form.password,
       options: {
         emailRedirectTo: window.location.origin,
-        data: { full_name: form.full_name, phone: form.phone, unit_id: form.unit_id, role: form.role },
+        data: { full_name: form.full_name, phone: form.phone, unit_id: form.role === 'staff' ? form.unit_id : '', role: form.role },
       },
     })
     setBusy(false)
@@ -45,6 +45,7 @@ export default function Register() {
     return (
       <AuthShell title="Pendaftaran berjaya">
         <p>Kami telah menghantar pautan pengesahan ke <strong>{form.email}</strong>. Sila sahkan emel anda, kemudian log masuk.</p>
+        {form.role === 'staff' && <p className="note">Selepas itu, Ketua Unit anda perlu mengesahkan akaun staff ini sebelum anda boleh menghantar pencapaian.</p>}
         <Link className="btn primary block" to="/log-masuk">Ke halaman log masuk</Link>
       </AuthShell>
     )
@@ -75,13 +76,16 @@ export default function Register() {
           No. telefon
           <input type="tel" required value={form.phone} onChange={set('phone')} placeholder="012-3456789" autoComplete="tel" />
         </label>
-        <label>
-          Unit {form.role === 'usahawan' && <span className="muted">(pilihan)</span>}
-          <select value={form.unit_id} onChange={set('unit_id')} required={form.role === 'staff'}>
-            <option value="">— Pilih unit —</option>
-            {units.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
-          </select>
-        </label>
+        {form.role === 'staff' && (
+          <label>
+            Unit
+            <select value={form.unit_id} onChange={set('unit_id')} required>
+              <option value="">— Pilih unit —</option>
+              {units.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+            </select>
+            <span className="hint">Akaun staff akan disahkan oleh Ketua Unit yang dipilih sebelum boleh digunakan.</span>
+          </label>
+        )}
         <label>
           Kata laluan
           <input type="password" required minLength={8} value={form.password} onChange={set('password')} autoComplete="new-password" />

@@ -5,6 +5,8 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Landing from './pages/Landing.jsx'
 import CompleteProfile from './pages/CompleteProfile.jsx'
+import PengarahHome from './pages/PengarahHome.jsx'
+import AccountStatus from './pages/AccountStatus.jsx'
 import StaffHome from './pages/StaffHome.jsx'
 import KetuaHome from './pages/KetuaHome.jsx'
 import UsahawanHome from './pages/UsahawanHome.jsx'
@@ -12,9 +14,11 @@ import UsahawanHome from './pages/UsahawanHome.jsx'
 function Home() {
   const { profile } = useAuth()
   if (!profile) return <p className="muted center">Memuatkan profil…</p>
+  if (profile.role === 'pengarah') return <PengarahHome />
   if (profile.role === 'ketua_unit') return <KetuaHome />
   if (profile.role === 'usahawan' && !profile.phone) return <CompleteProfile />
   if (profile.role === 'usahawan') return <UsahawanHome />
+  if (profile.status && profile.status !== 'aktif') return <AccountStatus />
   return <StaffHome />
 }
 

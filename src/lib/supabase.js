@@ -9,6 +9,7 @@ export const ROLE_LABEL = {
   ketua_unit: 'Ketua Unit',
   staff: 'Staff',
   usahawan: 'Usahawan',
+  pengarah: 'Pengarah',
 }
 
 export const STATUS_LABEL = {

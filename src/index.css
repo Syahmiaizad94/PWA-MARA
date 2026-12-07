@@ -141,3 +141,30 @@ th { background: #f6f8fb; font-size: 0.8rem; color: var(--muted); text-transform
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .form-card { max-width: 520px; margin: 1rem auto; width: 100%; }
 .hero .error { width: 100%; }
+
+/* Rating & pengarah */
+.stars { display: inline-flex; gap: 2px; color: #d5dae3; font-size: 1.1rem; line-height: 1; }
+.stars .on { color: #f5a623; }
+.stars.lg { font-size: 1.8rem; }
+.stars.input button { font: inherit; background: none; border: 0; padding: 0 2px; cursor: pointer; color: #d5dae3; }
+.stars.input button.on { color: #f5a623; }
+.rate-box { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 0.6rem; padding: 0.7rem; background: #f6f8fb; border-radius: 10px; }
+.rate-box input { flex: 1; min-width: 200px; }
+.rank-card { display: flex; gap: 0.9rem; align-items: flex-start; }
+.rank-card.top { border: 2px solid #f5a623; background: #fffaf0; }
+.rank-no { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: #eef2f8; display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; color: var(--blue); }
+.rank-score { font-size: 1.5rem; font-weight: 800; color: var(--blue); }
+.rank-score small { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.bar { height: 8px; background: #eef2f8; border-radius: 99px; overflow: hidden; margin-top: 0.5rem; }
+.bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), #f5a623); }
+.badge.unit { background: #eaf2fc; color: var(--blue); }
+.hint { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.status-icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 0.6rem; display: grid; place-items: center; font-size: 1.8rem; }
+.status-icon.wait { background: #fff4e0; }
+.status-icon.no { background: #fdecec; color: var(--red); }
+.form-card.center { text-align: center; display: flex; flex-direction: column; gap: 0.6rem; align-items: center; }
+.pending-box { border: 2px solid var(--amber); background: #fffaf0; }
+.pending-row { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; }
+.pending-row .actions { margin-top: 0; }
+.unit-rating { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-left: 5px solid #f5a623; }
+.stars.sm { font-size: 0.95rem; vertical-align: -1px; }
