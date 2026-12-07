@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import CourseCard from '../components/CourseCard.jsx'
 import { Empty } from '../components/ui.jsx'
+import GoogleButton from '../components/GoogleButton.jsx'
 
 export default function Landing() {
   const [courses, setCourses] = useState(null)
@@ -34,7 +35,7 @@ export default function Landing() {
           <p>Sertai kursus anjuran unit-unit MARA. Daftar akaun usahawan secara percuma dan mohon terus dalam talian.</p>
           <div className="hero-actions">
             <Link className="btn light" to="/daftar?jenis=usahawan">Daftar sebagai usahawan</Link>
-            <Link className="btn outline" to="/log-masuk">Log masuk</Link>
+            <GoogleButton label="Daftar / log masuk dengan Google" />
           </div>
         </div>
       </section>
