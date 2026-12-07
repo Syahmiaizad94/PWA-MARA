@@ -28,7 +28,7 @@ export default function CompleteProfile() {
   return (
     <section className="card form-card">
       <h2>Lengkapkan profil anda</h2>
-      <p className="muted">Anda log masuk dengan Google sebagai <b>usahawan</b> ({profile.email}). Sila lengkapkan maklumat di bawah sekali sahaja.</p>
+      <p className="muted">Sila lengkapkan maklumat akaun usahawan anda ({profile.email}).</p>
       <form className="form" onSubmit={submit}>
         <label>Nama penuh<input required value={form.full_name} onChange={set('full_name')} /></label>
         <label>No. telefon<input type="tel" required value={form.phone} onChange={set('phone')} placeholder="012-3456789" /></label>

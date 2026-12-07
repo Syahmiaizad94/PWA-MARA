@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { ErrorText } from '../components/ui.jsx'
 import AuthShell from './AuthShell.jsx'
-import GoogleButton from '../components/GoogleButton.jsx'
 
 export default function Register() {
   const [params] = useSearchParams()
@@ -58,12 +57,6 @@ export default function Register() {
           <button type="button" className={form.role === 'staff' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'staff' })}>Staff</button>
           <button type="button" className={form.role === 'usahawan' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'usahawan' })}>Usahawan</button>
         </div>
-        {form.role === 'usahawan' && (
-          <>
-            <GoogleButton label="Daftar dengan Google" />
-            <div className="divider"><span>atau daftar dengan emel</span></div>
-          </>
-        )}
         <label>
           Nama penuh
           <input required value={form.full_name} onChange={set('full_name')} autoComplete="name" />
