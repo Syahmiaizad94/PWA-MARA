@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'logo-mara.jpg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Portal MARA',
-        short_name: 'MARA',
+        name: 'Portal MARA Negeri Pulau Pinang',
+        short_name: 'MARA P.Pinang',
         description: 'Portal pencapaian staff dan kursus usahawan MARA',
         lang: 'ms',
         theme_color: '#1d5fa8',

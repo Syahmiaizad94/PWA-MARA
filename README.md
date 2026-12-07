@@ -1,4 +1,4 @@
-# Portal MARA (PWA)
+# Portal MARA Negeri Pulau Pinang (PWA)
 
 Aplikasi web progresif (boleh dipasang di telefon) untuk MARA.
 

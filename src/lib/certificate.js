@@ -41,25 +41,30 @@ export async function generateCertificate(a, reviewerName, { download = true } =
   doc.setTextColor(...blue)
   doc.setFont('times', 'bold')
   doc.setFontSize(30)
-  doc.text('SIJIL PENGHARGAAN', W / 2, 70, { align: 'center' })
+  doc.text('SIJIL PENGHARGAAN', W / 2, 68, { align: 'center' })
+
+  doc.setTextColor(...red)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(12)
+  doc.text('MAJLIS AMANAH RAKYAT (MARA) NEGERI PULAU PINANG', W / 2, 77, { align: 'center' })
 
   doc.setTextColor(60, 60, 60)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(13)
-  doc.text('Dengan ini disahkan bahawa', W / 2, 84, { align: 'center' })
+  doc.text('Dengan ini disahkan bahawa', W / 2, 87, { align: 'center' })
 
   doc.setTextColor(0, 0, 0)
   doc.setFont('times', 'bold')
   doc.setFontSize(24)
-  doc.text((a.staff?.full_name || '').toUpperCase(), W / 2, 98, { align: 'center' })
+  doc.text((a.staff?.full_name || '').toUpperCase(), W / 2, 100, { align: 'center' })
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(12)
   doc.setTextColor(60, 60, 60)
-  doc.text(a.unit?.name || '', W / 2, 106, { align: 'center' })
+  doc.text(a.unit?.name || '', W / 2, 108, { align: 'center' })
 
   doc.setFontSize(13)
-  doc.text('telah dianugerahkan penghargaan atas pencapaian', W / 2, 120, { align: 'center' })
+  doc.text('telah dianugerahkan penghargaan atas pencapaian', W / 2, 121, { align: 'center' })
 
   doc.setTextColor(...red)
   doc.setFont('times', 'bolditalic')
@@ -85,7 +90,7 @@ export async function generateCertificate(a, reviewerName, { download = true } =
   doc.text(reviewerName || 'Ketua Unit', W / 2, 184, { align: 'center' })
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
-  doc.text(`Ketua, ${a.unit?.name || ''}`, W / 2, 189, { align: 'center' })
+  doc.text(`Ketua, ${a.unit?.name || ''}, MARA Negeri Pulau Pinang`, W / 2, 189, { align: 'center' })
 
   doc.setFontSize(9)
   doc.setTextColor(110, 110, 110)

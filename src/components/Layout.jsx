@@ -9,7 +9,7 @@ export default function Layout({ children }) {
         <div className="brand">
           <img src="/logo-mara.jpg" alt="MARA" />
           <div>
-            <strong>Portal MARA</strong>
+            <strong>Portal MARA Negeri Pulau Pinang</strong>
             {profile && (
               <small>
                 {profile.full_name} · {ROLE_LABEL[profile.role]}

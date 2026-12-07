@@ -23,7 +23,7 @@ export default function Landing() {
       <header className="topbar">
         <div className="brand">
           <img src="/logo-mara.jpg" alt="MARA" />
-          <div><strong>Portal MARA</strong><small>Pencapaian staff & kursus usahawan</small></div>
+          <div><strong>Portal MARA Negeri Pulau Pinang</strong><small>Pencapaian staff & kursus usahawan</small></div>
         </div>
         <Link className="btn ghost" to="/log-masuk">Log masuk</Link>
       </header>
