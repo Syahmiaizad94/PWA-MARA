@@ -3,6 +3,7 @@ import { useAuth } from './lib/auth.jsx'
 import Layout from './components/Layout.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
+import Landing from './pages/Landing.jsx'
 import StaffHome from './pages/StaffHome.jsx'
 import KetuaHome from './pages/KetuaHome.jsx'
 import UsahawanHome from './pages/UsahawanHome.jsx'
@@ -22,8 +23,10 @@ export default function App() {
   if (!session) {
     return (
       <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/log-masuk" element={<Login />} />
         <Route path="/daftar" element={<Register />} />
-        <Route path="*" element={<Login />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     )
   }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase, fmtDate } from '../lib/supabase'
 import { useAuth } from '../lib/auth.jsx'
 import { Empty, ErrorText, StatusBadge, Tabs } from '../components/ui.jsx'
+import CourseCard from '../components/CourseCard.jsx'
 
 export default function UsahawanHome() {
   const { profile } = useAuth()
@@ -76,23 +77,11 @@ export default function UsahawanHome() {
               {open.map((c) => {
                 const a = applied.get(c.id)
                 return (
-                  <article key={c.id} className="card item">
-                    <div className="item-head">
-                      <h3>{c.title}</h3>
-                      {a && <StatusBadge status={a.status} />}
-                    </div>
-                    <p className="muted">
-                      {c.unit.name} · {fmtDate(c.start_date)}{c.end_date ? ` – ${fmtDate(c.end_date)}` : ''}
-                      {c.location ? ` · ${c.location}` : ''}
-                    </p>
-                    {c.description && <p>{c.description}</p>}
-                    {c.capacity && <p className="muted">Kapasiti: {c.capacity} peserta</p>}
-                    <div className="actions">
-                      {a ? <span className="muted">Anda sudah memohon</span> : (
-                        <button className="btn primary" onClick={() => apply(c)}>Mohon kursus</button>
-                      )}
-                    </div>
-                  </article>
+                  <CourseCard key={c.id} course={c} badge={a && <StatusBadge status={a.status} />}>
+                    {a ? <span className="muted">Anda sudah memohon</span> : (
+                      <button className="btn primary" onClick={() => apply(c)}>Mohon kursus</button>
+                    )}
+                  </CourseCard>
                 )
               })}
             </div>

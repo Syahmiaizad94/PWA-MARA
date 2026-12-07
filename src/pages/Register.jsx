@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { ErrorText } from '../components/ui.jsx'
 import AuthShell from './AuthShell.jsx'
 
 export default function Register() {
+  const [params] = useSearchParams()
   const [units, setUnits] = useState([])
-  const [form, setForm] = useState({ full_name: '', email: '', phone: '', unit_id: '', role: 'staff', password: '' })
+  const [form, setForm] = useState({
+    full_name: '', email: '', phone: '', unit_id: '', password: '',
+    role: params.get('jenis') === 'usahawan' ? 'usahawan' : 'staff',
+  })
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -40,7 +44,7 @@ export default function Register() {
     return (
       <AuthShell title="Pendaftaran berjaya">
         <p>Kami telah menghantar pautan pengesahan ke <strong>{form.email}</strong>. Sila sahkan emel anda, kemudian log masuk.</p>
-        <Link className="btn primary block" to="/">Ke halaman log masuk</Link>
+        <Link className="btn primary block" to="/log-masuk">Ke halaman log masuk</Link>
       </AuthShell>
     )
   }
@@ -79,7 +83,7 @@ export default function Register() {
         <button className="btn primary" disabled={busy}>{busy ? 'Mendaftar…' : 'Daftar'}</button>
       </form>
       <p className="muted center">
-        Sudah ada akaun? <Link to="/">Log masuk</Link>
+        Sudah ada akaun? <Link to="/log-masuk">Log masuk</Link> · <Link to="/">Muka depan</Link>
       </p>
     </AuthShell>
   )

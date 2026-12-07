@@ -40,7 +40,7 @@ export default function Login() {
         <button className="btn primary" disabled={busy}>{busy ? 'Sedang log masuk…' : 'Log masuk'}</button>
       </form>
       <p className="muted center">
-        Belum ada akaun? <Link to="/daftar">Daftar di sini</Link>
+        Belum ada akaun? <Link to="/daftar">Daftar di sini</Link> · <Link to="/">Muka depan</Link>
       </p>
     </AuthShell>
   )
