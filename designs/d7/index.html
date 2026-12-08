@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design 7: Gradien Berani · Portal MARA Negeri Pulau Pinang</title>
+<link rel="icon" href="../shared/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{font-family:'Space Grotesk',sans-serif;color:#1a1030;background:#fff}
+:root{--g:linear-gradient(120deg,#6d28d9,#db2777,#f59e0b)}
+.nav{background:rgba(255,255,255,.8);backdrop-filter:blur(10px)}
+.btn{border-radius:999px}.btn-primary{background:var(--g);background-size:200%;color:#fff;transition:background-position .5s,transform .25s}.btn-primary:hover{background-position:100%;transform:translateY(-2px) rotate(-1deg)}
+.btn-ghost{border:2px solid #1a1030}.btn-ghost:hover{background:#1a1030;color:#fff}
+.hero{background:#14062b;color:#fff}.hero-bg{background:var(--g);background-size:300% 300%;animation:gm 10s ease infinite;opacity:.9;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+@keyframes gm{50%{background-position:100% 100%}}
+.hero-in{padding:110px 24px 140px}.hero h1{font-size:72px;line-height:.98;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}.hero h1 em{font-style:normal;-webkit-text-stroke:2px #fff;color:transparent}
+.hero .eyebrow{background:#fff;color:#6d28d9;padding:6px 12px;border-radius:999px}.lead{color:#fde7f3}
+.hero .btn-primary{background:#fff;color:#6d28d9}.hero .btn-ghost{border-color:#fff;color:#fff}
+.stat{background:rgba(20,6,43,.35);border:1px solid rgba(255,255,255,.3);border-radius:20px;backdrop-filter:blur(6px)}.stat:nth-child(2){transform:rotate(-2deg)}.stat b{color:#fff}
+.marquee{overflow:hidden;background:#14062b;color:#fff;padding:18px 0;font-size:28px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}.marquee span{margin:0 28px}.marquee span:nth-child(even){-webkit-text-stroke:1px #fff;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.eyebrow{color:#db2777}.sec-head h2{font-size:52px;line-height:1;letter-spacing:-.03em;text-transform:uppercase}.sec-head p{color:#5b4b75}
+.card{background:#fff;border:2px solid #1a1030;border-radius:22px}.course{transition:transform .2s,box-shadow .2s}.course:hover{box-shadow:8px 8px 0 #db2777}
+.tag{background:#1a1030;color:#fff;border-radius:999px}.seats{color:#db2777}.meta{color:#5b4b75}
+.fill,.bar{background:#f1e8ff;height:8px}.fill i,.bar i{background:var(--g)}
+.section.alt{background:#faf5ff}.kpi:nth-child(odd){background:#14062b;color:#fff}.kpi b{font-size:44px}
+.list li{border:2px solid #efe6fb;border-radius:16px}.avatar{background:var(--g);color:#fff}
+.badge.warn{background:#fde68a;color:#78350f}.badge.ok{background:#1a1030;color:#fff}.rank{background:#1a1030;color:#fff;border-radius:50%}.stars i{color:#db2777}
+.foot{background:#14062b;color:#cdbfe6}
+.reveal{opacity:0;transform:translateY(60px) rotate(2deg)}.reveal.in{opacity:1;transform:none}
+</style></head>
+<body data-design="7" data-name="Gradien Berani" data-tilt="1">
+<script src="../shared/app.js"></script><script>document.querySelector('.hero').insertAdjacentHTML('afterend','<div class="marquee"><div>'+Array(2).fill('<span>Pencapaian</span><span>E-sijil</span><span>Kursus</span><span>Usahawan</span><span>Prestasi unit</span><span>MARA P.Pinang</span>').join('')+'</div></div>')</script>
+</body></html>

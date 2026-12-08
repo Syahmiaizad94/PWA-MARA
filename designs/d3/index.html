@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design 3: Premium Gelap · Portal MARA Negeri Pulau Pinang</title>
+<link rel="icon" href="../shared/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{font-family:Inter,sans-serif;color:#e7e2d6;background:#0b0b0d}
+h1,h2,h3,.stat b,.kpi b{font-family:Sora,sans-serif}
+:root{--g:#d4af37;--g2:#f3d77a}
+.nav{background:rgba(11,11,13,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.15)}
+.brand b{color:var(--g2)}.links a{color:#a8a294}.links a:hover{color:var(--g2)}
+.btn{border-radius:999px}.btn-primary{background:linear-gradient(135deg,var(--g),var(--g2),var(--g));background-size:200%;color:#1a1405;animation:sh 4s linear infinite}.btn-primary:hover{box-shadow:0 0 30px rgba(212,175,55,.5);transform:translateY(-2px)}
+@keyframes sh{to{background-position:200% 0}}
+.btn-ghost{border:1px solid rgba(212,175,55,.5);color:var(--g2)}.btn-ghost:hover{background:rgba(212,175,55,.1)}
+.hero-bg span{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.hero-bg span:nth-child(1){width:420px;height:420px;background:#d4af37;top:-120px;right:-80px;animation:glow 9s ease-in-out infinite alternate}
+.hero-bg span:nth-child(2){width:300px;height:300px;background:#7c5a12;bottom:-80px;left:10%;animation:glow 12s ease-in-out infinite alternate-reverse}
+@keyframes glow{to{transform:translate(-60px,40px) scale(1.2)}}
+.hero h1{font-size:58px;line-height:1.05;font-weight:300;letter-spacing:-.02em}.hero h1 em{font-style:normal;font-weight:700;color:var(--g2);text-shadow:0 0 40px rgba(212,175,55,.45)}
+.eyebrow{color:var(--g)}.lead,.sec-head p{color:#9e988a}
+.stat,.card{background:linear-gradient(160deg,#16161a,#0f0f12);border:1px solid rgba(212,175,55,.18);border-radius:18px}
+.stat b,.kpi b{color:var(--g2)}.stat span{color:#a8a294}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(212,175,55,.14),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}.card:hover::before{opacity:1}
+.course:hover{border-color:rgba(212,175,55,.5);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.2)}
+.sec-head h2{font-size:40px;font-weight:600;color:#fff}.course h3,.panel h3{color:#fff}
+.tag{border:1px solid rgba(212,175,55,.4);color:var(--g2);border-radius:999px}.seats{color:#8ee6b0}.meta,.course p{color:#9e988a}
+.fill,.bar{background:#222}.fill i,.bar i{background:linear-gradient(90deg,#8a6d1c,var(--g2));box-shadow:0 0 12px rgba(243,215,122,.6)}
+.section.alt{background:#0f0f12}
+.list li{border:1px solid #222;border-radius:12px}.list li:hover{border-color:rgba(212,175,55,.4)}
+.avatar{background:#1f1a0c;color:var(--g2);border:1px solid var(--g)}.badge.warn{background:rgba(212,175,55,.15);color:var(--g2)}.badge.ok{background:rgba(142,230,176,.12);color:#8ee6b0}
+.rank{border:1px solid #333;color:#a8a294}.bars li:first-child .rank{background:var(--g);color:#000}.stars i{color:var(--g2)}
+.foot{border-top:1px solid #1d1d22;color:#7d7769}
+.reveal{opacity:0;transform:translateY(40px)}.reveal.in{opacity:1;transform:none}
+</style></head>
+<body data-design="3" data-name="Premium Gelap" data-tilt="1">
+<script src="../shared/app.js"></script><script>document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}))</script>
+</body></html>

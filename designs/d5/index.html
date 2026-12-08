@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design 5: Papan Pemuka Sisi · Portal MARA Negeri Pulau Pinang</title>
+<link rel="icon" href="../shared/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{font-family:Manrope,sans-serif;color:#0f2a2e;background:#f1f6f6;padding-bottom:0}
+:root{--t:#0f766e;--t2:#14b8a6}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#0b2b2c;color:#cde7e4;padding:22px 16px;display:flex;flex-direction:column;gap:26px}
+.side .brand b{color:#fff}.side nav{display:grid;gap:4px}.side nav a{text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:600;color:#9cc7c2;transition:all .25s;position:relative}
+.side nav a:hover{background:rgba(255,255,255,.06);color:#fff;padding-left:20px}.side nav a.on{background:var(--t);color:#fff}
+.side-user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.06)}.side-user small{display:block;opacity:.7;font-size:12px}
+.main{min-width:0;padding-bottom:70px}.topbar{position:sticky;top:0;z-index:40;display:flex;gap:12px;padding:14px 28px;background:rgba(241,246,246,.85);backdrop-filter:blur(8px)}
+.topbar input{flex:1;max-width:460px;border:1px solid #d5e4e3;border-radius:10px;padding:10px 14px;font:inherit;background:#fff}.topbar .btn{margin-left:auto}
+.wrap{max-width:none;padding:0 28px}.hero-in{padding:26px 28px}.section{padding:30px 0}
+.hero-in{background:linear-gradient(120deg,#0f766e,#0e9384 60%,#14b8a6);border-radius:20px;margin:6px 28px 0;color:#fff;padding:44px}
+.hero h1{font-size:40px;line-height:1.15;font-weight:800}.hero h1 em{font-style:normal;color:#b7f5ea}.hero .eyebrow{color:#b7f5ea}.lead{color:#d9f4f0;font-size:16px}
+.stat{background:rgba(255,255,255,.14);border-radius:14px}.stat b{color:#fff}
+.btn{border-radius:10px}.btn-primary{background:var(--t);color:#fff}.btn-primary:hover{background:#115e59;transform:translateY(-1px)}.btn-ghost{background:#e2efee;color:var(--t)}
+.hero .btn-primary{background:#fff;color:var(--t)}.hero .btn-ghost{background:rgba(255,255,255,.15);color:#fff}
+.eyebrow{color:var(--t)}.sec-head{margin-bottom:22px}.sec-head h2{font-size:26px}.sec-head p{color:#58706f}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(15,42,46,.06);border:1px solid #e3eeed}
+.course:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,118,110,.14)}
+.tag{background:#e6f6f4;color:var(--t);border-radius:8px}.seats{color:#c2410c}.meta{color:#58706f}
+.fill,.bar{background:#e3eeed}.fill i,.bar i{background:linear-gradient(90deg,var(--t),var(--t2))}
+.kpi{border-left:4px solid var(--t2)}.kpi b{color:var(--t)}
+.list li{background:#f6fafa;border-radius:12px}.avatar{background:#ccfbf1;color:var(--t)}.badge.warn{background:#ffedd5;color:#c2410c}.badge.ok{background:#ccfbf1;color:var(--t)}
+.rank{background:#e6f6f4;color:var(--t)}.stars i{color:#f59e0b}.foot{color:#58706f}
+.reveal{opacity:0;transform:translateX(-20px)}.reveal.in{opacity:1;transform:none}
+.side nav a{animation:slide .6s backwards}.side nav a:nth-child(2){animation-delay:.08s}.side nav a:nth-child(3){animation-delay:.16s}.side nav a:nth-child(4){animation-delay:.24s}.side nav a:nth-child(5){animation-delay:.32s}.side nav a:nth-child(6){animation-delay:.4s}
+@keyframes slide{from{opacity:0;transform:translateX(-20px)}}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{grid-template-columns:repeat(3,1fr)}.side-user{display:none}.hero-in{margin:6px 16px 0;padding:28px}}
+</style></head>
+<body data-design="5" data-name="Papan Pemuka Sisi" data-layout="sidebar" data-ripple="1">
+<script src="../shared/app.js"></script>
+</body></html>
