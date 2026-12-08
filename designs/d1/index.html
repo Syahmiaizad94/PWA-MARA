@@ -12,10 +12,10 @@ body{font-family:Inter,sans-serif;color:#1b2a41;background:#f5f7fb}
 .brand b{color:var(--p)}.links a{color:#42526e}.links a:hover{color:var(--r)}
 .btn{border-radius:6px;border:2px solid transparent}.btn-primary{background:var(--p);color:#fff}.btn-primary:hover{background:#082e6e;transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,61,145,.25)}
 .btn-ghost{border-color:var(--p);color:var(--p)}.btn-ghost:hover{background:#eef3fb}
-.hero{background:linear-gradient(135deg,#0b3d91 0%,#123f86 55%,#1d5fa8 100%);color:#fff}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--r),#f2a900,var(--r))}
-.hero h1{font-size:50px;line-height:1.12;font-weight:800}.hero h1 em{font-style:normal;color:#ffcd3c}
-.hero .eyebrow{color:#ffcd3c}.lead{color:#d6e2f5}
+.hero,.auth{background:linear-gradient(135deg,#0b3d91 0%,#123f86 55%,#1d5fa8 100%);color:#fff}
+.hero::after,.auth::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--r),#f2a900,var(--r))}
+.hero h1,.auth h1,.page-title{font-size:50px;line-height:1.12;font-weight:800}.hero h1 em,.auth h1 em{font-style:normal;color:#ffcd3c}
+.hero .eyebrow,.auth .eyebrow{color:#ffcd3c}.lead{color:#d6e2f5}
 .hero .btn-primary{background:var(--r)}.hero .btn-primary:hover{background:#a50d26}.hero .btn-ghost{border-color:#fff;color:#fff}.hero .btn-ghost:hover{background:rgba(255,255,255,.12)}
 .stat{background:rgba(255,255,255,.08);border-left:4px solid #ffcd3c;border-radius:6px}.stat b{color:#ffcd3c}.stat span{color:#d6e2f5}
 .sec-head h2{font-size:34px;color:var(--p)}.eyebrow{color:var(--r)}.sec-head p{color:#5b6b85}
@@ -29,7 +29,10 @@ body{font-family:Inter,sans-serif;color:#1b2a41;background:#f5f7fb}
 .rank{background:#eef3fb;color:var(--p)}.bars li:first-child .rank{background:var(--r);color:#fff}.stars i{color:#f2a900}
 .foot{background:#0b2350;color:#c5d1e6}
 .reveal{opacity:0;transform:translateY(28px)}.reveal.in{opacity:1;transform:none}
+
+.split .w{opacity:0;transform:translateY(.6em);transition:opacity .6s calc(var(--k)*.07s),transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--k)*.07s)}.split.go .w{opacity:1;transform:none}
+.sec-head h2{position:relative;display:inline-block}.sec-head h2::after{content:"";position:absolute;left:0;bottom:-8px;height:4px;width:60%;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .9s .4s cubic-bezier(.7,0,.2,1)}.sec-head.in h2::after{transform:scaleX(1)}
 </style></head>
-<body data-design="1" data-name="Klasik Korporat" data-ripple="1">
+<body data-design="1" data-name="Klasik Korporat" data-num="count" style="--ac:#0b3d91;--cardfg:#1f2937">
 <script src="../shared/app.js"></script>
 </body></html>

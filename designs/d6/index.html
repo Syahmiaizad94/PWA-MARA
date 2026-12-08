@@ -12,7 +12,7 @@ body{font-family:Nunito,sans-serif;color:#3d4a66;background:#e6ebf2}
 .brand img{box-shadow:var(--sh);border-radius:14px}.brand b{color:#26324d}
 .btn{border-radius:16px;background:#e6ebf2;box-shadow:var(--sh);color:#3d4a66}.btn:hover{color:var(--b)}.btn:active{box-shadow:var(--in);transform:scale(.98)}
 .btn-primary{color:var(--b)}.btn-primary:hover{background:var(--b);color:#fff;box-shadow:6px 6px 14px #b5c0d4,-6px -6px 14px #fff}
-.hero h1{font-size:52px;line-height:1.1;font-weight:800;color:#26324d}.hero h1 em{font-style:normal;color:var(--b)}
+.hero h1,.auth h1,.page-title{font-size:52px;line-height:1.1;font-weight:800;color:#26324d}.hero h1 em,.auth h1 em{font-style:normal;color:var(--b)}
 .eyebrow{color:var(--b);padding:8px 14px;border-radius:999px;box-shadow:var(--in)}.lead,.sec-head p{color:#66728c}
 .stat,.card{background:#e6ebf2;box-shadow:var(--sh);border-radius:26px;transition:box-shadow .4s,transform .4s}
 .stat b{color:var(--b)}.stat:hover,.course:hover{box-shadow:var(--in)}
@@ -24,7 +24,12 @@ body{font-family:Nunito,sans-serif;color:#3d4a66;background:#e6ebf2}
 .rank{border-radius:50%;box-shadow:var(--sh)}.stars i{color:#f0a21b}
 .reveal{opacity:0;transform:scale(.92)}.reveal.in{opacity:1;transform:none}
 .reveal{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+
+.reveal{opacity:0;transform:perspective(900px) rotateX(-65deg) translateY(30px);transform-origin:50% 0}.reveal.in{opacity:1;transform:none}
+.reveal{transition-duration:1s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.stat.in{animation:br 4.5s ease-in-out infinite}.stat.in:nth-child(2){animation-delay:-1.5s}.stat.in:nth-child(3){animation-delay:-3s}
+@keyframes br{50%{box-shadow:15px 15px 30px #c0c8d6,-15px -15px 30px #fff}}
 </style></head>
-<body data-design="6" data-name="Neumorfisme Lembut" >
+<body data-design="6" data-name="Neumorfisme Lembut" data-num="slow" style="--ac:#3f6ad8;--cardfg:#1f2937">
 <script src="../shared/app.js"></script>
 </body></html>

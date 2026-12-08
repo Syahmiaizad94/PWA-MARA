@@ -13,7 +13,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 .nav{margin:14px auto 0;max-width:1180px;border-radius:20px;top:14px}.nav .wrap{padding:0 18px}
 .btn{border-radius:14px}.btn-primary{background:linear-gradient(135deg,#3b6cff,#8b5cf6);color:#fff;box-shadow:0 8px 24px rgba(91,92,246,.35)}.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 32px rgba(91,92,246,.45)}
 .btn-ghost{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}.btn-ghost:hover{background:#fff}
-.hero h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.02em}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#3b6cff,#8b5cf6,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 6s linear infinite}
+.hero h1,.auth h1,.page-title{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.02em}.hero h1 em,.auth h1 em{font-style:normal;background:linear-gradient(90deg,#3b6cff,#8b5cf6,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 6s linear infinite}
 @keyframes sh{to{background-position:200% 0}}
 .eyebrow{color:#4f46e5}.lead,.sec-head p{color:#3c4a6b}
 .stat{border-radius:20px;animation:float 6s ease-in-out infinite}.stat:nth-child(2){animation-delay:-2s;margin-left:40px}.stat:nth-child(3){animation-delay:-4s}
@@ -29,7 +29,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 .rank{background:rgba(255,255,255,.7);border-radius:50%}.stars i{color:#f59e0b}
 .foot{margin-top:20px}
 .reveal{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px)}.reveal.in{opacity:1;transform:none;filter:none}
+
+.hero-visual{transform:translate(calc(var(--px,0)*-36px),calc(var(--py,0)*-26px));transition:transform .4s ease-out}
+.hero-text,.auth-side{transform:translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px));transition:transform .4s ease-out}
+body::before{translate:calc(var(--px,0)*60px) calc(var(--py,0)*60px);transition:translate .6s ease-out}
 </style></head>
-<body data-design="2" data-name="Glassmorphism" data-tilt="1">
+<body data-design="2" data-name="Glassmorphism" data-num="static" data-tilt="1" style="--ac:#5b5cf6;--cardfg:#1f2937">
 <script src="../shared/app.js"></script>
 </body></html>

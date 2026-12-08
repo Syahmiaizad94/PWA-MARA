@@ -18,7 +18,7 @@ h1,h2,h3,.stat b,.kpi b{font-family:Sora,sans-serif}
 .hero-bg span:nth-child(1){width:420px;height:420px;background:#d4af37;top:-120px;right:-80px;animation:glow 9s ease-in-out infinite alternate}
 .hero-bg span:nth-child(2){width:300px;height:300px;background:#7c5a12;bottom:-80px;left:10%;animation:glow 12s ease-in-out infinite alternate-reverse}
 @keyframes glow{to{transform:translate(-60px,40px) scale(1.2)}}
-.hero h1{font-size:58px;line-height:1.05;font-weight:300;letter-spacing:-.02em}.hero h1 em{font-style:normal;font-weight:700;color:var(--g2);text-shadow:0 0 40px rgba(212,175,55,.45)}
+.hero h1,.auth h1,.page-title{font-size:58px;line-height:1.05;font-weight:300;letter-spacing:-.02em}.hero h1 em,.auth h1 em{font-style:normal;font-weight:700;color:var(--g2);text-shadow:0 0 40px rgba(212,175,55,.45)}
 .eyebrow{color:var(--g)}.lead,.sec-head p{color:#9e988a}
 .stat,.card{background:linear-gradient(160deg,#16161a,#0f0f12);border:1px solid rgba(212,175,55,.18);border-radius:18px}
 .stat b,.kpi b{color:var(--g2)}.stat span{color:#a8a294}
@@ -33,7 +33,11 @@ h1,h2,h3,.stat b,.kpi b{font-family:Sora,sans-serif}
 .rank{border:1px solid #333;color:#a8a294}.bars li:first-child .rank{background:var(--g);color:#000}.stars i{color:var(--g2)}
 .foot{border-top:1px solid #1d1d22;color:#7d7769}
 .reveal{opacity:0;transform:translateY(40px)}.reveal.in{opacity:1;transform:none}
+
+.split .ch{opacity:0;filter:blur(8px);transform:translateY(-.15em);transition:opacity .5s calc(var(--k)*.028s),filter .6s calc(var(--k)*.028s),transform .6s calc(var(--k)*.028s)}.split.go .ch{opacity:1;filter:none;transform:none}
+.reveal{opacity:0;transform:scale(.95);filter:brightness(2.2) blur(6px)}.reveal.in{opacity:1;transform:none;filter:none}
+.stat b,.kpi b{font-variant-numeric:tabular-nums}
 </style></head>
-<body data-design="3" data-name="Premium Gelap" data-tilt="1">
-<script src="../shared/app.js"></script><script>document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}))</script>
+<body data-design="3" data-name="Premium Gelap" data-num="scramble" style="--ac:#c9a227;--cardfg:#e7e2d6">
+<script src="../shared/app.js"></script>
 </body></html>

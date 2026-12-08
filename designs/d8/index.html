@@ -12,7 +12,7 @@ h1,h2,.stat b,.kpi b{font-family:'Roboto Flex',Roboto,sans-serif}
 .nav{background:var(--p);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}.brand img{border-radius:50%;background:#fff}.links a{color:#e3ecff;padding:8px 12px;border-radius:999px;transition:background .2s}.links a:hover{background:rgba(255,255,255,.15)}
 .btn{border-radius:999px;font-weight:500;letter-spacing:.02em}.btn-primary{background:var(--p);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}.btn-primary:hover{box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .btn-ghost{color:var(--p);border:1px solid #79747e}.nav .btn-primary{background:#fff;color:var(--p)}.nav .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
-.hero{background:var(--pc)}.hero-in{padding:80px 24px}.hero h1{font-size:54px;line-height:1.1;font-weight:800;color:#001b3d}.hero h1 em{font-style:normal;color:var(--p)}
+.hero,.auth{background:var(--pc)}.hero-in,.auth-in{padding:80px 24px}.hero h1,.auth h1,.page-title{font-size:54px;line-height:1.1;font-weight:800;color:#001b3d}.hero h1 em,.auth h1 em{font-style:normal;color:var(--p)}
 .eyebrow{color:var(--p);letter-spacing:.06em}.lead,.sec-head p{color:#43474e}
 .stat{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.08)}.stat b{color:var(--p)}
 .sec-head h2{font-size:36px;color:#001b3d}
@@ -27,7 +27,11 @@ h1,h2,.stat b,.kpi b{font-family:'Roboto Flex',Roboto,sans-serif}
 @keyframes pop{from{transform:scale(0)}}
 .foot{background:#001b3d;color:#c4c6d0}
 .reveal{opacity:0;transform:translateY(24px)}.reveal.in{opacity:1;transform:none}.reveal{transition-timing-function:cubic-bezier(.2,0,0,1)}
+
+.reveal{opacity:0;transform:scale(.88);transform-origin:0 0}.reveal.in{opacity:1;transform:none}
+.reveal{transition-duration:.55s;transition-timing-function:cubic-bezier(.05,.7,.1,1)}
+.nav-in{transition:height .3s}.nav.scrolled .nav-in{height:56px}.nav.scrolled{box-shadow:0 4px 12px rgba(0,0,0,.25)}
 </style></head>
-<body data-design="8" data-name="Material Moden" data-ripple="1" data-fab="1">
+<body data-design="8" data-name="Material Moden" data-num="count" data-ripple="1" data-fab="1" style="--ac:#1a5fb4;--cardfg:#1f2937">
 <script src="../shared/app.js"></script>
 </body></html>

@@ -11,10 +11,10 @@ body{font-family:'Space Grotesk',sans-serif;color:#1a1030;background:#fff}
 .nav{background:rgba(255,255,255,.8);backdrop-filter:blur(10px)}
 .btn{border-radius:999px}.btn-primary{background:var(--g);background-size:200%;color:#fff;transition:background-position .5s,transform .25s}.btn-primary:hover{background-position:100%;transform:translateY(-2px) rotate(-1deg)}
 .btn-ghost{border:2px solid #1a1030}.btn-ghost:hover{background:#1a1030;color:#fff}
-.hero{background:#14062b;color:#fff}.hero-bg{background:var(--g);background-size:300% 300%;animation:gm 10s ease infinite;opacity:.9;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.hero,.auth{background:#14062b;color:#fff}.hero-bg{background:var(--g);background-size:300% 300%;animation:gm 10s ease infinite;opacity:.9;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
 @keyframes gm{50%{background-position:100% 100%}}
-.hero-in{padding:110px 24px 140px}.hero h1{font-size:72px;line-height:.98;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}.hero h1 em{font-style:normal;-webkit-text-stroke:2px #fff;color:transparent}
-.hero .eyebrow{background:#fff;color:#6d28d9;padding:6px 12px;border-radius:999px}.lead{color:#fde7f3}
+.hero-in,.auth-in{padding:110px 24px 140px}.hero h1,.auth h1,.page-title{font-size:72px;line-height:.98;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}.hero h1 em,.auth h1 em{font-style:normal;-webkit-text-stroke:2px #fff;color:transparent}
+.hero .eyebrow,.auth .eyebrow{background:#fff;color:#6d28d9;padding:6px 12px;border-radius:999px}.lead{color:#fde7f3}
 .hero .btn-primary{background:#fff;color:#6d28d9}.hero .btn-ghost{border-color:#fff;color:#fff}
 .stat{background:rgba(20,6,43,.35);border:1px solid rgba(255,255,255,.3);border-radius:20px;backdrop-filter:blur(6px)}.stat:nth-child(2){transform:rotate(-2deg)}.stat b{color:#fff}
 .marquee{overflow:hidden;background:#14062b;color:#fff;padding:18px 0;font-size:28px;font-weight:700;text-transform:uppercase;white-space:nowrap}
@@ -29,7 +29,11 @@ body{font-family:'Space Grotesk',sans-serif;color:#1a1030;background:#fff}
 .badge.warn{background:#fde68a;color:#78350f}.badge.ok{background:#1a1030;color:#fff}.rank{background:#1a1030;color:#fff;border-radius:50%}.stars i{color:#db2777}
 .foot{background:#14062b;color:#cdbfe6}
 .reveal{opacity:0;transform:translateY(60px) rotate(2deg)}.reveal.in{opacity:1;transform:none}
+
+.btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-position .5s,box-shadow .25s}
+.hero h1 em,.auth h1 em{background:linear-gradient(90deg,#fff 0 50%,transparent 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:fillx 1.6s 1s forwards cubic-bezier(.7,0,.2,1)}
+@keyframes fillx{to{background-position:0 0}}
 </style></head>
-<body data-design="7" data-name="Gradien Berani" data-tilt="1">
-<script src="../shared/app.js"></script><script>document.querySelector('.hero').insertAdjacentHTML('afterend','<div class="marquee"><div>'+Array(2).fill('<span>Pencapaian</span><span>E-sijil</span><span>Kursus</span><span>Usahawan</span><span>Prestasi unit</span><span>MARA P.Pinang</span>').join('')+'</div></div>')</script>
+<body data-design="7" data-name="Gradien Berani" data-num="odometer" style="--ac:#db2777;--cardfg:#1f2937">
+<script src="../shared/app.js"></script>
 </body></html>
