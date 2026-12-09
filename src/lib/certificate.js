@@ -90,7 +90,7 @@ export async function generateCertificate(a, reviewerName, { download = true } =
   doc.text(reviewerName || 'Ketua Unit', W / 2, 184, { align: 'center' })
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
-  doc.text(`Ketua, ${a.unit?.name || ''}, MARA Negeri Pulau Pinang`, W / 2, 189, { align: 'center' })
+  doc.text(`Ketua ${a.unit?.name || 'Unit'}, MARA Negeri Pulau Pinang`, W / 2, 189, { align: 'center' })
 
   doc.setFontSize(9)
   doc.setTextColor(110, 110, 110)

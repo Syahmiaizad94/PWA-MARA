@@ -7,7 +7,7 @@ export const supabase = createClient(url, key)
 
 export const ROLE_LABEL = {
   ketua_unit: 'Ketua Unit',
-  staff: 'Staff',
+  staff: 'Staf',
   usahawan: 'Usahawan',
   pengarah: 'Pengarah',
 }

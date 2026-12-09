@@ -1,6 +1,6 @@
 const SIDE = {
   login: { h: <>Selamat <em>kembali</em>.</>, p: 'Log masuk untuk menghantar pencapaian, menyemak permohonan atau memohon kursus anjuran MARA.' },
-  daftar: { h: <>Sertai <em>portal</em> kami.</>, p: 'Staff perlu disahkan oleh Ketua Unit sebelum boleh menghantar pencapaian. Usahawan boleh terus memohon kursus.' },
+  daftar: { h: <>Daftar <em>akaun</em> baru.</>, p: 'Akaun staf perlu disahkan oleh Ketua Unit sebelum boleh menghantar pencapaian. Usahawan boleh terus memohon kursus.' },
 }
 
 export default function AuthShell({ title, children, side = 'login' }) {

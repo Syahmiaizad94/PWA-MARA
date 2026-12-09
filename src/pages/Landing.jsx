@@ -43,9 +43,9 @@ export default function Landing() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="eyebrow fade">Portal rasmi staff &amp; usahawan</span>
-            <Words text="Hargai setiap pencapaian, majukan setiap usahawan." em="pencapaian" />
-            <p className="fade">Staff menghantar pencapaian dan bukti, Ketua Unit menyemak dan mengeluarkan e-sijil secara automatik, Pengarah menilai prestasi unit, dan usahawan memohon kursus anjuran MARA Negeri Pulau Pinang.</p>
+            <span className="eyebrow fade">Portal staf &amp; usahawan</span>
+            <Words text="Pencapaian staf dan kursus usahawan dalam satu portal." em="portal" />
+            <p className="fade">Staf menghantar pencapaian berserta bukti untuk disemak oleh Ketua Unit. Pencapaian yang diluluskan menerima e-sijil penghargaan dan dinilai oleh Pengarah. Usahawan boleh memohon kursus anjuran unit-unit MARA Negeri Pulau Pinang.</p>
             <div className="hero-actions fade">
               <Link className="btn light" to="/daftar?jenis=usahawan">Daftar sebagai usahawan</Link>
               <Link className="btn outline" to="/log-masuk">Log masuk</Link>
@@ -77,7 +77,7 @@ export default function Landing() {
             ))}
           </div>
         )}
-        <p className="muted center footer-note">Staff MARA: log masuk untuk menghantar pencapaian.</p>
+        <p className="muted center footer-note">Staf MARA boleh log masuk untuk menghantar pencapaian.</p>
       </main>
       <footer className="landing-foot"><div className="container"><b>MARA Negeri Pulau Pinang</b><span>© 2026 Portal MARA Negeri Pulau Pinang</span></div></footer>
     </div>

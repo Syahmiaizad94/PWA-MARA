@@ -57,7 +57,7 @@ export default function PengarahHome() {
       <section className="stats">
         <div className="stat"><b><Count value={items.length} /></b><span>Pencapaian diluluskan</span></div>
         <div className="stat"><b><Count value={unrated.length} /></b><span>Belum dinilai</span></div>
-        <div className="stat"><b><Count value={overall ? overall.toFixed(1) : '-'} /></b><span>Purata rating negeri</span></div>
+        <div className="stat"><b><Count value={overall ? overall.toFixed(1) : '-'} /></b><span>Purata penilaian negeri</span></div>
       </section>
       <Tabs
         active={tab}
@@ -77,13 +77,12 @@ export default function PengarahHome() {
 
 function Ranking({ rows }) {
   if (rows.length === 0) return <Empty>Tiada unit.</Empty>
-  const medal = ['🥇', '🥈', '🥉']
   return (
     <div className="list">
-      <p className="muted">Kedudukan unit berdasarkan purata rating pengarah ke atas pencapaian yang diluluskan ketua unit. Jika sama, unit dengan lebih banyak pencapaian di atas.</p>
+      <p className="muted">Kedudukan unit berdasarkan purata penilaian Pengarah bagi pencapaian yang diluluskan Ketua Unit. Jika purata sama, unit yang mempunyai lebih banyak pencapaian diluluskan diletakkan di atas.</p>
       {rows.map((r, i) => (
         <article key={r.id} className={`card item rank-card ${i === 0 && r.rated ? 'top' : ''}`}>
-          <div className="rank-no">{r.rated ? medal[i] || `#${i + 1}` : '–'}</div>
+          <div className="rank-no">{r.rated ? i + 1 : '–'}</div>
           <div className="course-body">
             <div className="item-head">
               <h3>{r.name}</h3>
@@ -150,15 +149,15 @@ function RateCard({ a, existing, reload }) {
       <p className="muted">Diluluskan ketua unit pada {fmtDate(a.reviewed_at)} · {a.cert_no}</p>
       <div className="rate-box">
         <Stars value={rating} onChange={(n) => { setRating(n); setSaved(false) }} size="lg" />
-        <input placeholder="Ulasan pengarah (pilihan)" value={comment} onChange={(e) => { setComment(e.target.value); setSaved(false) }} />
+        <input placeholder="Ulasan (pilihan)" value={comment} onChange={(e) => { setComment(e.target.value); setSaved(false) }} />
       </div>
       <ErrorText error={error} />
       <div className="actions">
         {a.proof_path && <button className="btn ghost" onClick={() => openProof(a.proof_path)}>Lihat bukti</button>}
         <button className="btn primary" disabled={busy} onClick={save}>
-          {busy ? 'Menyimpan…' : existing ? 'Kemas kini rating' : 'Simpan rating'}
+          {busy ? 'Menyimpan…' : existing ? 'Kemas kini penilaian' : 'Simpan penilaian'}
         </button>
-        {saved && <span className="muted">✓ Disimpan</span>}
+        {saved && <span className="muted">Disimpan</span>}
       </div>
     </article>
   )

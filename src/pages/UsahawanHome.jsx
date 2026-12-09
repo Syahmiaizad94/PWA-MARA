@@ -53,7 +53,7 @@ export default function UsahawanHome() {
     <>
       <section className="welcome card">
         <h2>Selamat datang, {profile.full_name}</h2>
-        <p className="muted">Lihat kursus yang dianjurkan oleh unit-unit MARA dan mohon terus di sini. Permohonan akan disemak oleh ketua unit penganjur.</p>
+        <p className="muted">Lihat kursus yang dianjurkan oleh unit-unit MARA dan mohon terus di sini. Permohonan akan disemak oleh Ketua Unit penganjur.</p>
       </section>
       <Tabs
         active={tab}

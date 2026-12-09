@@ -42,7 +42,7 @@ export default function KetuaHome() {
 
   useEffect(() => { load() }, [load])
 
-  if (!unitId) return <Empty>Akaun ketua unit ini belum ditetapkan unit.</Empty>
+  if (!unitId) return <Empty>Akaun Ketua Unit ini belum ditetapkan unitnya.</Empty>
 
   const pendingA = achievements.filter((a) => a.status === 'menunggu').length
   const pendingApps = apps.filter((a) => a.status === 'menunggu').length
@@ -53,14 +53,14 @@ export default function KetuaHome() {
   return (
     <>
       <section className="stats">
-        <div className="stat"><b><Count value={activeStaff.length} /></b><span>Staff unit</span></div>
+        <div className="stat"><b><Count value={activeStaff.length} /></b><span>Staf unit</span></div>
         <div className="stat"><b><Count value={pendingA} /></b><span>Pencapaian menunggu</span></div>
         <div className="stat"><b><Count value={pendingApps} /></b><span>Permohonan kursus</span></div>
       </section>
       {ratings.length > 0 && (
         <section className="card unit-rating">
           <div>
-            <b>Rating unit oleh Pengarah</b>
+            <b>Penilaian unit oleh Pengarah</b>
             <p className="muted">{ratings.length} pencapaian dinilai</p>
           </div>
           <div className="center"><span className="rank-score">{avg.toFixed(1)}<small>/5</small></span><br /><Stars value={avg} /></div>
@@ -71,7 +71,7 @@ export default function KetuaHome() {
         onChange={setTab}
         tabs={[
           { id: 'pencapaian', label: 'Semakan pencapaian', count: pendingA },
-          { id: 'staff', label: 'Staff', count: pendingStaff },
+          { id: 'staff', label: 'Staf', count: pendingStaff },
           { id: 'kursus', label: 'Kursus' },
           { id: 'permohonan', label: 'Permohonan kursus', count: pendingApps },
         ]}
@@ -123,7 +123,7 @@ function AchievementReview({ items, ratings, reload }) {
               {a.description && <p>{a.description}</p>}
               {a.cert_no && <p className="muted">No. sijil: {a.cert_no}</p>}
               {rOf.get(a.id) && (
-                <p className="note">Rating pengarah: <Stars value={rOf.get(a.id).rating} size="sm" />{rOf.get(a.id).comment ? ` · ${rOf.get(a.id).comment}` : ''}</p>
+                <p className="note">Penilaian Pengarah: <Stars value={rOf.get(a.id).rating} size="sm" />{rOf.get(a.id).comment ? ` · ${rOf.get(a.id).comment}` : ''}</p>
               )}
               {a.review_note && <p className="note">Catatan: {a.review_note}</p>}
               <div className="actions">
@@ -155,8 +155,8 @@ function StaffList({ staff, achievements, reload }) {
     <>
       {pending.length > 0 && (
         <section className="card pending-box">
-          <h2>Pendaftaran staff menunggu pengesahan ({pending.length})</h2>
-          <p className="muted">Sahkan hanya jika orang ini benar-benar staff unit anda. Usahawan sepatutnya mendaftar sebagai Usahawan.</p>
+          <h2>Pendaftaran staf menunggu pengesahan ({pending.length})</h2>
+          <p className="muted">Sahkan hanya jika pemohon ini ialah staf unit anda. Usahawan perlu mendaftar sebagai Usahawan.</p>
           <ErrorText error={error} />
           <div className="list">
             {pending.map((s) => (
@@ -174,11 +174,11 @@ function StaffList({ staff, achievements, reload }) {
           </div>
         </section>
       )}
-      {active.length === 0 ? <Empty>Belum ada staff aktif dalam unit ini.</Empty> : (
+      {active.length === 0 ? <Empty>Belum ada staf aktif dalam unit ini.</Empty> : (
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Nama</th><th>Peranan</th><th>Emel</th><th>Telefon</th><th>Dihantar</th><th>Lulus</th></tr>
+              <tr><th>Nama</th><th>Peranan</th><th>E-mel</th><th>Telefon</th><th>Dihantar</th><th>Lulus</th></tr>
             </thead>
             <tbody>
               {active.map((s) => {

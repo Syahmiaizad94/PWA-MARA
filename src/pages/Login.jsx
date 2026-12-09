@@ -9,9 +9,9 @@ const DEMO_PASS = 'Demo@1234'
 const DEMO = [
   ['Pengarah', 'pengarah@demo.mara'],
   ['Ketua Unit Pembiayaan', 'ketua.pembiayaan@demo.mara'],
-  ['Staff (Pembiayaan)', 'staff1@demo.mara'],
+  ['Staf (Pembiayaan)', 'staff1@demo.mara'],
   ['Usahawan', 'usahawan1@demo.mara'],
-  ['Staff menunggu pengesahan', 'staff.baru@demo.mara'],
+  ['Staf menunggu pengesahan', 'staff.baru@demo.mara'],
   ['Ketua Unit PUSMA', 'ketua.pusma@demo.mara'],
 ]
 
@@ -29,8 +29,8 @@ export default function Login() {
     if (error) {
       setError(
         error.message.includes('Email not confirmed')
-          ? 'Sila sahkan emel anda dahulu melalui pautan yang dihantar.'
-          : 'Emel atau kata laluan tidak sah.',
+          ? 'Sila sahkan e-mel anda dahulu melalui pautan yang dihantar.'
+          : 'E-mel atau kata laluan tidak sah.',
       )
     }
     setBusy(false)
@@ -40,7 +40,7 @@ export default function Login() {
     <AuthShell title="Log masuk ke akaun anda">
       <form onSubmit={submit} className="form">
         <label>
-          Emel
+          E-mel
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
         </label>
         <label>

@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'Portal MARA Negeri Pulau Pinang',
         short_name: 'MARA P.Pinang',
-        description: 'Portal pencapaian staff dan kursus usahawan MARA',
+        description: 'Portal pencapaian staf dan kursus usahawan MARA Negeri Pulau Pinang',
         lang: 'ms',
         theme_color: '#0b3d91',
         background_color: '#ffffff',

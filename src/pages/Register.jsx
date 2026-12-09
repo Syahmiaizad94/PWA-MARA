@@ -36,15 +36,15 @@ export default function Register() {
       },
     })
     setBusy(false)
-    if (error) return setError(error.message.includes('registered') ? 'Emel ini sudah didaftarkan.' : error.message)
+    if (error) return setError(error.message.includes('registered') ? 'E-mel ini sudah didaftarkan.' : error.message)
     if (!data.session) setDone(true)
   }
 
   if (done) {
     return (
       <AuthShell title="Pendaftaran berjaya" side="daftar">
-        <p>Kami telah menghantar pautan pengesahan ke <strong>{form.email}</strong>. Sila sahkan emel anda, kemudian log masuk.</p>
-        {form.role === 'staff' && <p className="note">Selepas itu, Ketua Unit anda perlu mengesahkan akaun staff ini sebelum anda boleh menghantar pencapaian.</p>}
+        <p>Kami telah menghantar pautan pengesahan ke <strong>{form.email}</strong>. Sila sahkan e-mel anda, kemudian log masuk.</p>
+        {form.role === 'staff' && <p className="note">Selepas itu, Ketua Unit anda perlu mengesahkan akaun staf ini sebelum anda boleh menghantar pencapaian.</p>}
         <Link className="btn primary block" to="/log-masuk">Ke halaman log masuk</Link>
       </AuthShell>
     )
@@ -54,7 +54,7 @@ export default function Register() {
     <AuthShell title="Daftar akaun baru" side="daftar">
       <form onSubmit={submit} className="form">
         <div className="segmented">
-          <button type="button" className={form.role === 'staff' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'staff' })}>Staff</button>
+          <button type="button" className={form.role === 'staff' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'staff' })}>Staf</button>
           <button type="button" className={form.role === 'usahawan' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'usahawan' })}>Usahawan</button>
         </div>
         <label>
@@ -62,7 +62,7 @@ export default function Register() {
           <input required value={form.full_name} onChange={set('full_name')} autoComplete="name" />
         </label>
         <label>
-          Emel
+          E-mel
           <input type="email" required value={form.email} onChange={set('email')} autoComplete="email" />
         </label>
         <label>
@@ -76,7 +76,7 @@ export default function Register() {
               <option value="">— Pilih unit —</option>
               {units.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
             </select>
-            <span className="hint">Akaun staff akan disahkan oleh Ketua Unit yang dipilih sebelum boleh digunakan.</span>
+            <span className="hint">Akaun staf akan disahkan oleh Ketua Unit yang dipilih sebelum boleh digunakan.</span>
           </label>
         )}
         <label>
