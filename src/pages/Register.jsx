@@ -42,7 +42,7 @@ export default function Register() {
 
   if (done) {
     return (
-      <AuthShell title="Pendaftaran berjaya">
+      <AuthShell title="Pendaftaran berjaya" side="daftar">
         <p>Kami telah menghantar pautan pengesahan ke <strong>{form.email}</strong>. Sila sahkan emel anda, kemudian log masuk.</p>
         {form.role === 'staff' && <p className="note">Selepas itu, Ketua Unit anda perlu mengesahkan akaun staff ini sebelum anda boleh menghantar pencapaian.</p>}
         <Link className="btn primary block" to="/log-masuk">Ke halaman log masuk</Link>
@@ -51,7 +51,7 @@ export default function Register() {
   }
 
   return (
-    <AuthShell title="Daftar akaun baru">
+    <AuthShell title="Daftar akaun baru" side="daftar">
       <form onSubmit={submit} className="form">
         <div className="segmented">
           <button type="button" className={form.role === 'staff' ? 'active' : ''} onClick={() => setForm({ ...form, role: 'staff' })}>Staff</button>

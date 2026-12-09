@@ -13,7 +13,7 @@ export default defineConfig({
         short_name: 'MARA P.Pinang',
         description: 'Portal pencapaian staff dan kursus usahawan MARA',
         lang: 'ms',
-        theme_color: '#1d5fa8',
+        theme_color: '#0b3d91',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',

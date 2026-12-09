@@ -1,3 +1,4 @@
+import Count from '../components/Count.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { supabase, fmtDate, ROLE_LABEL } from '../lib/supabase'
 import { useAuth } from '../lib/auth.jsx'
@@ -52,9 +53,9 @@ export default function KetuaHome() {
   return (
     <>
       <section className="stats">
-        <div className="stat"><b>{activeStaff.length}</b><span>Staff unit</span></div>
-        <div className="stat"><b>{pendingA}</b><span>Pencapaian menunggu</span></div>
-        <div className="stat"><b>{pendingApps}</b><span>Permohonan kursus</span></div>
+        <div className="stat"><b><Count value={activeStaff.length} /></b><span>Staff unit</span></div>
+        <div className="stat"><b><Count value={pendingA} /></b><span>Pencapaian menunggu</span></div>
+        <div className="stat"><b><Count value={pendingApps} /></b><span>Permohonan kursus</span></div>
       </section>
       {ratings.length > 0 && (
         <section className="card unit-rating">

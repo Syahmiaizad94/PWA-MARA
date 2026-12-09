@@ -1,3 +1,4 @@
+import Count from '../components/Count.jsx'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase, fmtDate } from '../lib/supabase'
 import { openProof } from '../lib/data'
@@ -54,9 +55,9 @@ export default function PengarahHome() {
   return (
     <>
       <section className="stats">
-        <div className="stat"><b>{items.length}</b><span>Pencapaian diluluskan</span></div>
-        <div className="stat"><b>{unrated.length}</b><span>Belum dinilai</span></div>
-        <div className="stat"><b>{overall ? overall.toFixed(1) : '-'}</b><span>Purata rating negeri</span></div>
+        <div className="stat"><b><Count value={items.length} /></b><span>Pencapaian diluluskan</span></div>
+        <div className="stat"><b><Count value={unrated.length} /></b><span>Belum dinilai</span></div>
+        <div className="stat"><b><Count value={overall ? overall.toFixed(1) : '-'} /></b><span>Purata rating negeri</span></div>
       </section>
       <Tabs
         active={tab}

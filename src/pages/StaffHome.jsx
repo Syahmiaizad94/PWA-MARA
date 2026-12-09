@@ -1,3 +1,4 @@
+import Count from '../components/Count.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { supabase, fmtDate } from '../lib/supabase'
 import { useAuth } from '../lib/auth.jsx'
@@ -73,9 +74,9 @@ export default function StaffHome() {
   return (
     <>
       <section className="stats">
-        <div className="stat"><b>{items.length}</b><span>Dihantar</span></div>
-        <div className="stat"><b>{items.filter((i) => i.status === 'menunggu').length}</b><span>Menunggu</span></div>
-        <div className="stat"><b>{approved}</b><span>E-sijil</span></div>
+        <div className="stat"><b><Count value={items.length} /></b><span>Dihantar</span></div>
+        <div className="stat"><b><Count value={items.filter((i) => i.status === 'menunggu').length} /></b><span>Menunggu</span></div>
+        <div className="stat"><b><Count value={approved} /></b><span>E-sijil</span></div>
       </section>
 
       <div className="section-head">

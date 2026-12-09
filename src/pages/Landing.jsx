@@ -2,7 +2,19 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import CourseCard from '../components/CourseCard.jsx'
+import Count from '../components/Count.jsx'
 import { Empty } from '../components/ui.jsx'
+
+// Tajuk muncul perkataan demi perkataan
+function Words({ text, em }) {
+  let i = 0
+  const parts = text.split(' ').map((w) => {
+    const k = i++
+    const isEm = em && w.replace(/[,.]/g, '') === em
+    return <span key={k}><span className="w" style={{ animationDelay: `${0.1 + k * 0.07}s` }}>{isEm ? <em>{w}</em> : w}</span>{' '}</span>
+  })
+  return <h1>{parts}</h1>
+}
 
 export default function Landing() {
   const [courses, setCourses] = useState(null)
@@ -23,25 +35,33 @@ export default function Landing() {
       <header className="topbar">
         <div className="brand">
           <img src="/logo-mara.jpg" alt="MARA" />
-          <div><strong>Portal MARA Negeri Pulau Pinang</strong><small>Pencapaian staff & kursus usahawan</small></div>
+          <div><strong>Portal MARA</strong><small>Negeri Pulau Pinang</small></div>
         </div>
         <Link className="btn ghost" to="/log-masuk">Log masuk</Link>
       </header>
 
       <section className="hero">
-        <div className="container">
-          <h1>Kursus untuk usahawan</h1>
-          <p>Sertai kursus anjuran unit-unit MARA. Daftar akaun usahawan secara percuma dan mohon terus dalam talian.</p>
-          <div className="hero-actions">
-            <Link className="btn light" to="/daftar?jenis=usahawan">Daftar sebagai usahawan</Link>
-            <Link className="btn outline" to="/log-masuk">Log masuk</Link>
+        <div className="container hero-grid">
+          <div>
+            <span className="eyebrow fade">Portal rasmi staff &amp; usahawan</span>
+            <Words text="Hargai setiap pencapaian, majukan setiap usahawan." em="pencapaian" />
+            <p className="fade">Staff menghantar pencapaian dan bukti, Ketua Unit menyemak dan mengeluarkan e-sijil secara automatik, Pengarah menilai prestasi unit, dan usahawan memohon kursus anjuran MARA Negeri Pulau Pinang.</p>
+            <div className="hero-actions fade">
+              <Link className="btn light" to="/daftar?jenis=usahawan">Daftar sebagai usahawan</Link>
+              <Link className="btn outline" to="/log-masuk">Log masuk</Link>
+            </div>
+          </div>
+          <div className="hero-stats">
+            <div className="hero-stat"><b><Count value={7} /></b><span>Unit di bawah satu portal</span></div>
+            <div className="hero-stat"><b><Count value={courses ? courses.length : 0} /></b><span>Kursus dibuka untuk usahawan</span></div>
+            <div className="hero-stat"><b>1–5★</b><span>Penilaian prestasi unit oleh Pengarah</span></div>
           </div>
         </div>
       </section>
 
       <main className="container">
         <div className="section-head">
-          <h2>📢 Hebahan kursus dibuka</h2>
+          <h2>Hebahan kursus dibuka</h2>
           {courses && <span className="muted">{courses.length} kursus</span>}
         </div>
         {courses === null ? (
@@ -59,6 +79,7 @@ export default function Landing() {
         )}
         <p className="muted center footer-note">Staff MARA: log masuk untuk menghantar pencapaian.</p>
       </main>
+      <footer className="landing-foot"><div className="container"><b>MARA Negeri Pulau Pinang</b><span>© 2026 Portal MARA Negeri Pulau Pinang</span></div></footer>
     </div>
   )
 }
