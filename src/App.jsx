@@ -4,6 +4,8 @@ import Layout from './components/Layout.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Landing from './pages/Landing.jsx'
+import StafPortal from './pages/StafPortal.jsx'
+import UsahawanPortal from './pages/UsahawanPortal.jsx'
 import PengarahHome from './pages/PengarahHome.jsx'
 import AccountStatus from './pages/AccountStatus.jsx'
 import StaffHome from './pages/StaffHome.jsx'
@@ -28,6 +30,8 @@ export default function App() {
     return (
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/staf" element={<StafPortal />} />
+        <Route path="/usahawan" element={<UsahawanPortal />} />
         <Route path="/log-masuk" element={<Login />} />
         <Route path="/daftar" element={<Register />} />
         <Route path="*" element={<Navigate to="/" replace />} />

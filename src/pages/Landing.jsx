@@ -1,85 +1,46 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase } from '../lib/supabase'
-import CourseCard from '../components/CourseCard.jsx'
-import Count from '../components/Count.jsx'
-import { Empty } from '../components/ui.jsx'
+import PublicShell from '../components/PublicShell.jsx'
 
-// Tajuk muncul perkataan demi perkataan
-function Words({ text, em }) {
-  let i = 0
-  const parts = text.split(' ').map((w) => {
-    const k = i++
-    const isEm = em && w.replace(/[,.]/g, '') === em
-    return <span key={k}><span className="w" style={{ animationDelay: `${0.1 + k * 0.07}s` }}>{isEm ? <em>{w}</em> : w}</span>{' '}</span>
-  })
-  return <h1>{parts}</h1>
-}
-
+// Skrin pembuka: pilih Staf atau Usahawan
 export default function Landing() {
-  const [courses, setCourses] = useState(null)
-
-  useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10)
-    supabase
-      .from('courses')
-      .select('id, title, description, location, start_date, end_date, capacity, unit:units(name)')
-      .eq('is_open', true)
-      .gte('start_date', today)
-      .order('start_date')
-      .then(({ data }) => setCourses(data || []))
-  }, [])
-
   return (
-    <div className="landing">
-      <header className="topbar">
-        <div className="brand">
-          <img src="/logo-mara.jpg" alt="MARA" />
-          <div><strong>Portal MARA</strong><small>Negeri Pulau Pinang</small></div>
-        </div>
-        <Link className="btn ghost" to="/log-masuk">Log masuk</Link>
-      </header>
-
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow fade">Portal staf &amp; usahawan</span>
-            <Words text="Pencapaian staf dan kursus usahawan dalam satu portal." em="portal" />
-            <p className="fade">Staf menghantar pencapaian berserta bukti untuk disemak oleh Ketua Unit. Pencapaian yang diluluskan menerima e-sijil penghargaan dan dinilai oleh Pengarah. Usahawan boleh memohon kursus anjuran unit-unit MARA Negeri Pulau Pinang.</p>
-            <div className="hero-actions fade">
-              <Link className="btn light" to="/daftar?jenis=usahawan">Daftar sebagai usahawan</Link>
-              <Link className="btn outline" to="/log-masuk">Log masuk</Link>
-            </div>
-          </div>
-          <div className="hero-stats">
-            <div className="hero-stat"><b><Count value={7} /></b><span>Unit di bawah satu portal</span></div>
-            <div className="hero-stat"><b><Count value={courses ? courses.length : 0} /></b><span>Kursus dibuka untuk usahawan</span></div>
-            <div className="hero-stat"><b>1–5★</b><span>Penilaian prestasi unit oleh Pengarah</span></div>
+    <PublicShell>
+      <section className="hero chooser">
+        <div className="container">
+          <span className="eyebrow fade">Selamat datang</span>
+          <h1 className="fade">Portal MARA Negeri Pulau Pinang</h1>
+          <p className="fade">Sila pilih kategori pengguna untuk meneruskan.</p>
+          <div className="choice-grid">
+            <Link to="/staf" className="choice-card fade" style={{ animationDelay: '.15s' }}>
+              <span className="choice-icon"><IconStaf /></span>
+              <strong>Staf</strong>
+              <small>Pencapaian unit, hantar pencapaian dan e-sijil</small>
+              <span className="choice-go">Teruskan →</span>
+            </Link>
+            <Link to="/usahawan" className="choice-card fade" style={{ animationDelay: '.25s' }}>
+              <span className="choice-icon"><IconUsahawan /></span>
+              <strong>Usahawan</strong>
+              <small>Hebahan kursus dan permohonan kursus</small>
+              <span className="choice-go">Teruskan →</span>
+            </Link>
           </div>
         </div>
       </section>
+    </PublicShell>
+  )
+}
 
-      <main className="container">
-        <div className="section-head">
-          <h2>Hebahan kursus dibuka</h2>
-          {courses && <span className="muted">{courses.length} kursus</span>}
-        </div>
-        {courses === null ? (
-          <p className="muted center">Memuatkan kursus…</p>
-        ) : courses.length === 0 ? (
-          <Empty>Tiada kursus dibuka buat masa ini. Sila semak semula nanti.</Empty>
-        ) : (
-          <div className="list">
-            {courses.map((c) => (
-              <CourseCard key={c.id} course={c}>
-                <Link className="btn primary" to="/log-masuk">Mohon kursus</Link>
-              </CourseCard>
-            ))}
-          </div>
-        )}
-        <p className="muted center footer-note">Staf MARA boleh log masuk untuk menghantar pencapaian.</p>
-      </main>
-      <footer className="landing-foot"><div className="container"><b>MARA Negeri Pulau Pinang</b><span>© 2026 Portal MARA Negeri Pulau Pinang</span></div></footer>
-    </div>
+function IconStaf() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+    </svg>
+  )
+}
+function IconUsahawan() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V9zM5 13v7h14v-7M10 20v-4h4v4" />
+    </svg>
   )
 }
