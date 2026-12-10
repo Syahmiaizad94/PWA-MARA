@@ -7,10 +7,17 @@ export const supabase = createClient(url, key)
 
 export const ROLE_LABEL = {
   ketua_unit: 'Ketua Unit',
+  pic: 'Admin Unit',
   staff: 'Staf',
   usahawan: 'Usahawan',
   pengarah: 'Pengarah',
+  timbalan_pengarah: 'Timbalan Pengarah',
 }
+
+// PIC unit = Ketua Unit + Admin Unit
+export const isPIC = (role) => role === 'ketua_unit' || role === 'pic'
+export const isPimpinan = (role) => role === 'pengarah' || role === 'timbalan_pengarah'
+export const APP_NAME = 'Dashboard MARA Penang'
 
 export const STATUS_LABEL = {
   menunggu: 'Menunggu',

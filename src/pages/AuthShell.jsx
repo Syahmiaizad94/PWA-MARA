@@ -1,26 +1,19 @@
-const SIDE = {
-  login: { h: <>Selamat <em>kembali</em>.</>, p: 'Log masuk untuk menghantar pencapaian, menyemak permohonan atau memohon kursus anjuran MARA.' },
-  daftar: { h: <>Daftar <em>akaun</em> baru.</>, p: 'Akaun staf perlu disahkan oleh Ketua Unit sebelum boleh menghantar pencapaian. Usahawan boleh terus memohon kursus.' },
-}
-
-export default function AuthShell({ title, children, side = 'login' }) {
-  const s = SIDE[side] || SIDE.login
+export default function AuthShell({ title, children }) {
   return (
     <div className="auth">
       <div className="auth-wrap">
         <div className="auth-side">
           <img src="/logo-mara.jpg" alt="MARA" />
-          <h1>{s.h}</h1>
-          <p>{s.p}</p>
+          <h1>Dashboard MARA Penang</h1>
+          <p>Untuk kegunaan staf MARA Negeri Pulau Pinang sahaja. Akaun didaftarkan oleh PIC unit masing-masing.</p>
           <ul className="ticks">
-            <li>E-sijil penghargaan automatik</li>
-            <li>Semakan terus oleh Ketua Unit</li>
-            <li>Penilaian prestasi unit oleh Pengarah</li>
-            <li>Permohonan kursus dalam talian</li>
+            <li>Prestasi KPI 7 unit</li>
+            <li>Sasaran dan pencapaian dikemas kini oleh PIC</li>
+            <li>Pencapaian staf dan e-sijil</li>
           </ul>
         </div>
         <div className="card auth-card">
-          <h1>Portal MARA Negeri Pulau Pinang</h1>
+          <h1>Dashboard MARA Penang</h1>
           <p className="muted">{title}</p>
           {children}
         </div>

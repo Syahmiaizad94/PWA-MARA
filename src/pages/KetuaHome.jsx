@@ -1,10 +1,11 @@
 import Count from '../components/Count.jsx'
 import { useCallback, useEffect, useState } from 'react'
-import { supabase, fmtDate, ROLE_LABEL } from '../lib/supabase'
+import { supabase, fmtDate } from '../lib/supabase'
 import { useAuth } from '../lib/auth.jsx'
 import { downloadCertificate, openProof } from '../lib/data'
 import { Empty, ErrorText, StatusBadge, Tabs } from '../components/ui.jsx'
 import Stars from '../components/Stars.jsx'
+import StaffDirectory from './StaffDirectory.jsx'
 
 export default function KetuaHome() {
   const { profile } = useAuth()
@@ -27,8 +28,8 @@ export default function KetuaHome() {
       supabase.from('profiles').select('*').eq('unit_id', unitId).in('role', ['staff', 'ketua_unit']).order('full_name'),
       supabase.from('courses').select('*').eq('unit_id', unitId).order('start_date', { ascending: false }),
       supabase
-        .from('course_applications')
-        .select('*, course:courses!inner(title, unit_id, start_date), usahawan:profiles!course_applications_usahawan_id_fkey(full_name, email, phone)')
+        .from('course_registrations')
+        .select('*, course:courses!inner(title, unit_id, start_date)')
         .eq('course.unit_id', unitId)
         .order('created_at', { ascending: false }),
       supabase.from('achievement_ratings').select('*').eq('unit_id', unitId),
@@ -45,8 +46,7 @@ export default function KetuaHome() {
   if (!unitId) return <Empty>Akaun Ketua Unit ini belum ditetapkan unitnya.</Empty>
 
   const pendingA = achievements.filter((a) => a.status === 'menunggu').length
-  const pendingApps = apps.filter((a) => a.status === 'menunggu').length
-  const pendingStaff = staff.filter((s) => s.status === 'menunggu').length
+  const pendingApps = apps.length
   const activeStaff = staff.filter((s) => (s.status || 'aktif') === 'aktif')
   const avg = ratings.length ? ratings.reduce((t, r) => t + r.rating, 0) / ratings.length : 0
 
@@ -55,7 +55,7 @@ export default function KetuaHome() {
       <section className="stats">
         <div className="stat"><b><Count value={activeStaff.length} /></b><span>Staf unit</span></div>
         <div className="stat"><b><Count value={pendingA} /></b><span>Pencapaian menunggu</span></div>
-        <div className="stat"><b><Count value={pendingApps} /></b><span>Permohonan kursus</span></div>
+        <div className="stat"><b><Count value={pendingApps} /></b><span>Pendaftaran kursus</span></div>
       </section>
       {ratings.length > 0 && (
         <section className="card unit-rating">
@@ -71,15 +71,15 @@ export default function KetuaHome() {
         onChange={setTab}
         tabs={[
           { id: 'pencapaian', label: 'Semakan pencapaian', count: pendingA },
-          { id: 'staff', label: 'Staf', count: pendingStaff },
+          { id: 'staff', label: 'Senarai staf' },
           { id: 'kursus', label: 'Kursus' },
-          { id: 'permohonan', label: 'Permohonan kursus', count: pendingApps },
+          { id: 'permohonan', label: 'Pendaftaran kursus' },
         ]}
       />
       {tab === 'pencapaian' && <AchievementReview items={achievements} ratings={ratings} reload={load} />}
-      {tab === 'staff' && <StaffList staff={staff} achievements={achievements} reload={load} />}
+      {tab === 'staff' && <StaffDirectory unitId={unitId} />}
       {tab === 'kursus' && <CourseManager courses={courses} apps={apps} unitId={unitId} reload={load} />}
-      {tab === 'permohonan' && <ApplicationReview apps={apps} reload={load} />}
+      {tab === 'permohonan' && <Registrations regs={apps} courses={courses} reload={load} />}
     </>
   )
 }
@@ -146,64 +146,6 @@ function AchievementReview({ items, ratings, reload }) {
   )
 }
 
-function StaffList({ staff, achievements, reload }) {
-  const { review, busyId, error } = useReview('review_staff', reload)
-  const pending = staff.filter((s) => s.status === 'menunggu')
-  const active = staff.filter((s) => (s.status || 'aktif') === 'aktif')
-  const rejected = staff.filter((s) => s.status === 'ditolak')
-  return (
-    <>
-      {pending.length > 0 && (
-        <section className="card pending-box">
-          <h2>Pendaftaran staf menunggu pengesahan ({pending.length})</h2>
-          <p className="muted">Sahkan hanya jika pemohon ini ialah staf unit anda. Usahawan perlu mendaftar sebagai Usahawan.</p>
-          <ErrorText error={error} />
-          <div className="list">
-            {pending.map((s) => (
-              <div key={s.id} className="pending-row">
-                <div>
-                  <b>{s.full_name}</b>
-                  <p className="muted">{s.email} · {s.phone} · daftar {fmtDate(s.created_at)}</p>
-                </div>
-                <div className="actions">
-                  <button className="btn success" disabled={busyId === s.id} onClick={() => review(s.id, true)}>Sahkan</button>
-                  <button className="btn ghost danger" disabled={busyId === s.id} onClick={() => review(s.id, false)}>Tolak</button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-      {active.length === 0 ? <Empty>Belum ada staf aktif dalam unit ini.</Empty> : (
-        <div className="card table-wrap">
-          <table>
-            <thead>
-              <tr><th>Nama</th><th>Peranan</th><th>E-mel</th><th>Telefon</th><th>Dihantar</th><th>Lulus</th></tr>
-            </thead>
-            <tbody>
-              {active.map((s) => {
-                const mine = achievements.filter((a) => a.staff_id === s.id)
-                return (
-                  <tr key={s.id}>
-                    <td>{s.full_name}</td>
-                    <td>{ROLE_LABEL[s.role]}</td>
-                    <td>{s.email}</td>
-                    <td>{s.phone}</td>
-                    <td>{mine.length}</td>
-                    <td>{mine.filter((a) => a.status === 'lulus').length}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {rejected.length > 0 && (
-        <p className="muted">Pendaftaran ditolak: {rejected.map((s) => s.full_name).join(', ')}</p>
-      )}
-    </>
-  )
-}
 
 const EMPTY_COURSE = { title: '', description: '', location: '', start_date: '', end_date: '', capacity: '' }
 
@@ -269,8 +211,7 @@ function CourseManager({ courses, apps, unitId, reload }) {
                   {fmtDate(c.start_date)}{c.end_date ? ` – ${fmtDate(c.end_date)}` : ''}{c.location ? ` · ${c.location}` : ''}
                 </p>
                 <p className="muted">
-                  {ca.length} permohonan · {ca.filter((a) => a.status === 'lulus').length} diluluskan
-                  {c.capacity ? ` / ${c.capacity} tempat` : ''}
+                  {ca.length} pendaftar{c.capacity ? ` / ${c.capacity} tempat` : ''}
                 </p>
                 <div className="actions">
                   <button className="btn ghost" onClick={() => toggle(c)}>{c.is_open ? 'Tutup permohonan' : 'Buka permohonan'}</button>
@@ -284,34 +225,50 @@ function CourseManager({ courses, apps, unitId, reload }) {
   )
 }
 
-function ApplicationReview({ apps, reload }) {
-  const [filter, setFilter] = useState('menunggu')
-  const { review, busyId, error } = useReview('review_application', reload)
-  const shown = apps.filter((a) => filter === 'semua' || a.status === filter)
+function Registrations({ regs, courses, reload }) {
+  const [course, setCourse] = useState('semua')
+  const shown = regs.filter((r) => course === 'semua' || r.course_id === course)
+  async function del(r) {
+    if (!window.confirm(`Padam pendaftaran ${r.full_name}?`)) return
+    await supabase.from('course_registrations').delete().eq('id', r.id)
+    reload()
+  }
+  function exportCsv() {
+    const head = ['Kursus', 'Nama', 'Telefon', 'E-mel', 'Perniagaan', 'Catatan', 'Tarikh daftar']
+    const lines = shown.map((r) => [r.course?.title, r.full_name, r.phone, r.email, r.business_name, r.note, fmtDate(r.created_at)]
+      .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+    const blob = new Blob(['﻿' + [head.join(','), ...lines].join('\n')], { type: 'text/csv' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = 'pendaftaran-kursus.csv'
+    a.click()
+  }
   return (
     <>
-      <FilterBar value={filter} onChange={setFilter} />
-      <ErrorText error={error} />
-      {shown.length === 0 ? <Empty>Tiada permohonan.</Empty> : (
-        <div className="list">
-          {shown.map((a) => (
-            <article key={a.id} className="card item">
-              <div className="item-head">
-                <h3>{a.usahawan?.full_name}</h3>
-                <StatusBadge status={a.status} />
-              </div>
-              <p className="muted">Kursus: {a.course?.title} ({fmtDate(a.course?.start_date)})</p>
-              <p className="muted">{a.usahawan?.email} · {a.usahawan?.phone}</p>
-              {a.note && <p>{a.note}</p>}
-              {a.review_note && <p className="note">Catatan: {a.review_note}</p>}
-              {a.status === 'menunggu' && (
-                <div className="actions">
-                  <button className="btn success" disabled={busyId === a.id} onClick={() => review(a.id, true)}>Lulus</button>
-                  <button className="btn ghost danger" disabled={busyId === a.id} onClick={() => review(a.id, false)}>Tolak</button>
-                </div>
-              )}
-            </article>
-          ))}
+      <div className="section-head">
+        <select value={course} onChange={(e) => setCourse(e.target.value)} style={{ maxWidth: 320 }}>
+          <option value="semua">Semua kursus</option>
+          {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+        </select>
+        {shown.length > 0 && <button className="btn ghost" onClick={exportCsv}>Muat turun (Excel)</button>}
+      </div>
+      {shown.length === 0 ? <Empty>Belum ada pendaftaran.</Empty> : (
+        <div className="card table-wrap">
+          <table>
+            <thead><tr><th>Nama</th><th>Telefon</th><th>Perniagaan</th><th>Kursus</th><th>Tarikh</th><th /></tr></thead>
+            <tbody>
+              {shown.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.full_name}{r.email ? <small className="muted" style={{ display: 'block' }}>{r.email}</small> : null}</td>
+                  <td>{r.phone}</td>
+                  <td>{r.business_name || '-'}</td>
+                  <td>{r.course?.title}</td>
+                  <td>{fmtDate(r.created_at)}</td>
+                  <td><button className="btn ghost danger" onClick={() => del(r)}>Padam</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </>

@@ -1,27 +1,27 @@
 import { Link } from 'react-router-dom'
 import PublicShell from '../components/PublicShell.jsx'
 
-// Skrin pembuka: pilih Staf atau Usahawan
+// Skrin pembuka: pilih Staf MARA atau Usahawan
 export default function Landing() {
   return (
     <PublicShell>
       <section className="hero chooser">
         <div className="container">
-          <span className="eyebrow fade">Selamat datang</span>
-          <h1 className="fade">Portal MARA Negeri Pulau Pinang</h1>
-          <p className="fade">Sila pilih kategori pengguna untuk meneruskan.</p>
+          <span className="eyebrow">MARA Negeri Pulau Pinang</span>
+          <h1>Dashboard MARA Penang</h1>
+          <p>Sila pilih untuk meneruskan.</p>
           <div className="choice-grid">
-            <Link to="/staf" className="choice-card fade" style={{ animationDelay: '.15s' }}>
+            <Link to="/staf" className="choice-card">
               <span className="choice-icon"><IconStaf /></span>
-              <strong>Staf</strong>
-              <small>Pencapaian unit, hantar pencapaian dan e-sijil</small>
-              <span className="choice-go">Teruskan →</span>
+              <strong>Staf MARA</strong>
+              <small>Dashboard KPI unit dan pencapaian staf. Log masuk dengan no. IC.</small>
+              <span className="choice-go">Log masuk →</span>
             </Link>
-            <Link to="/usahawan" className="choice-card fade" style={{ animationDelay: '.25s' }}>
+            <Link to="/usahawan" className="choice-card">
               <span className="choice-icon"><IconUsahawan /></span>
               <strong>Usahawan</strong>
-              <small>Hebahan kursus dan permohonan kursus</small>
-              <span className="choice-go">Teruskan →</span>
+              <small>Maklumat kursus dan borang pendaftaran kursus.</small>
+              <span className="choice-go">Lihat kursus →</span>
             </Link>
           </div>
         </div>
