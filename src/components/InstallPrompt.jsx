@@ -1,53 +1,60 @@
 import { useEffect, useState } from 'react'
 
-// Banner "Pasang aplikasi": Android/Chrome guna prompt rasmi, iPhone tunjuk langkah manual
+// Banner "Pasang aplikasi": Android/Chrome guna prompt rasmi, selain itu tunjuk langkah manual.
+// Boleh dibuka semula bila-bila masa: window.dispatchEvent(new Event('pwa-show-install'))
 let deferred = null
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; window.dispatchEvent(new Event('pwa-installable')) })
 }
 
-const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+export const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 export default function InstallPrompt() {
-  const [mode, setMode] = useState(null) // 'android' | 'ios' | null
-  const [showSteps, setShowSteps] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [steps, setSteps] = useState(false)
 
   useEffect(() => {
-    if (isStandalone() || localStorage.getItem('pasang-tutup')) return
-    if (isIOS()) { setMode('ios'); return }
-    if (deferred) setMode('android')
-    const on = () => setMode('android')
-    const done = () => setMode(null)
+    if (isStandalone()) return
+    if (!localStorage.getItem('pasang-tutup') && (isIOS() || deferred)) setOpen(true)
+    const on = () => { if (!localStorage.getItem('pasang-tutup')) setOpen(true) }
+    const show = () => { setSteps(!deferred); setOpen(true) }
+    const done = () => setOpen(false)
     window.addEventListener('pwa-installable', on)
+    window.addEventListener('pwa-show-install', show)
     window.addEventListener('appinstalled', done)
-    return () => { window.removeEventListener('pwa-installable', on); window.removeEventListener('appinstalled', done) }
+    return () => {
+      window.removeEventListener('pwa-installable', on)
+      window.removeEventListener('pwa-show-install', show)
+      window.removeEventListener('appinstalled', done)
+    }
   }, [])
 
-  if (!mode) return null
+  if (!open) return null
 
-  const close = () => { localStorage.setItem('pasang-tutup', '1'); setMode(null) }
+  const close = () => { localStorage.setItem('pasang-tutup', '1'); setOpen(false); setSteps(false) }
   const install = async () => {
-    if (mode === 'ios') { setShowSteps(true); return }
-    if (!deferred) return
+    if (!deferred) { setSteps(true); return }
     deferred.prompt()
     const { outcome } = await deferred.userChoice
     deferred = null
-    if (outcome === 'accepted') setMode(null)
+    if (outcome === 'accepted') setOpen(false)
   }
 
   return (
     <div className="install-bar" role="dialog" aria-label="Pasang aplikasi">
       <img src="/icons/icon-192.png" alt="" />
       <div className="install-text">
-        <strong>Pasang Dashboard MARA Pulau Pinang di telefon</strong>
-        {showSteps ? (
-          <small>Tekan butang <b>Kongsi</b> <ShareIcon /> di bawah skrin Safari, kemudian pilih <b>Tambah ke Skrin Utama</b>.</small>
-        ) : (
+        <strong>Pasang app di telefon</strong>
+        {!steps ? (
           <small>Buka terus dari skrin utama seperti aplikasi biasa.</small>
+        ) : isIOS() ? (
+          <small>Di <b>Safari</b>: tekan butang <b>Kongsi</b> <ShareIcon /> di bawah skrin, kemudian pilih <b>Tambah ke Skrin Utama</b>.</small>
+        ) : (
+          <small>Di <b>Chrome</b>: tekan menu <b>⋮</b> di penjuru atas kanan, kemudian pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>.</small>
         )}
       </div>
-      {!showSteps && <button className="btn primary" onClick={install}>Pasang</button>}
+      {!steps && <button className="btn primary" onClick={install}>Pasang</button>}
       <button className="install-x" onClick={close} aria-label="Tutup">×</button>
     </div>
   )

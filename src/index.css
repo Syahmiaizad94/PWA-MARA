@@ -416,3 +416,6 @@ input, select, textarea { transition: border-color .2s, box-shadow .2s; border-r
 @keyframes op-halo { 0% { opacity: .35; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
 @media (min-width: 720px) { .op-main { max-width: 620px; padding-top: 4.5rem; } .opening h1 { font-size: 2.6rem; } .op-choices { flex-direction: row; } .op-card { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .opening * { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
+.op-install { margin-top: 1.3rem; display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 600; font-size: .92rem;
+  color: #fff; background: transparent; border: 1.5px solid rgba(255,255,255,.55); border-radius: 99px; padding: .55rem 1.1rem; cursor: pointer; }
+.op-install:hover { background: rgba(255,255,255,.1); }
