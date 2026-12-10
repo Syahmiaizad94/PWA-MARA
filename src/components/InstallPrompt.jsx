@@ -40,7 +40,7 @@ export default function InstallPrompt() {
     <div className="install-bar" role="dialog" aria-label="Pasang aplikasi">
       <img src="/icons/icon-192.png" alt="" />
       <div className="install-text">
-        <strong>Pasang Dashboard MARA Penang di telefon</strong>
+        <strong>Pasang Dashboard MARA Pulau Pinang di telefon</strong>
         {showSteps ? (
           <small>Tekan butang <b>Kongsi</b> <ShareIcon /> di bawah skrin Safari, kemudian pilih <b>Tambah ke Skrin Utama</b>.</small>
         ) : (

@@ -10,7 +10,7 @@ export default function Layout({ children, nav = [] }) {
         <div className="brand">
           <img src="/logo-mara.jpg" alt="MARA" />
           <div>
-            <strong>Dashboard MARA Penang</strong>
+            <strong>Dashboard MARA Pulau Pinang</strong>
             {profile && (
               <small>
                 {profile.full_name} · {ROLE_LABEL[profile.role]}

@@ -4,7 +4,7 @@ export default function AuthShell({ title, children }) {
       <div className="auth-wrap">
         <div className="auth-side">
           <img src="/logo-mara.jpg" alt="MARA" />
-          <h1>Dashboard MARA Penang</h1>
+          <h1>Dashboard MARA Pulau Pinang</h1>
           <p>Untuk kegunaan staf MARA Negeri Pulau Pinang sahaja. Akaun didaftarkan oleh PIC unit masing-masing.</p>
           <ul className="ticks">
             <li>Prestasi KPI 7 unit</li>
@@ -13,7 +13,7 @@ export default function AuthShell({ title, children }) {
           </ul>
         </div>
         <div className="card auth-card">
-          <h1>Dashboard MARA Penang</h1>
+          <h1>Dashboard MARA Pulau Pinang</h1>
           <p className="muted">{title}</p>
           {children}
         </div>

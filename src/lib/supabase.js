@@ -17,7 +17,7 @@ export const ROLE_LABEL = {
 // PIC unit = Ketua Unit + Admin Unit
 export const isPIC = (role) => role === 'ketua_unit' || role === 'pic'
 export const isPimpinan = (role) => role === 'pengarah' || role === 'timbalan_pengarah'
-export const APP_NAME = 'Dashboard MARA Penang'
+export const APP_NAME = 'Dashboard MARA Pulau Pinang'
 
 export const STATUS_LABEL = {
   menunggu: 'Menunggu',
