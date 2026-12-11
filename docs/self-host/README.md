@@ -145,7 +145,7 @@ Semua arahan di bawah ditaip **di pelayan** (selepas Bahagian 5).
 
 ```sh
 sudo apt-get update && sudo apt-get install -y git
-git clone https://github.com/syahmiaizad94/pwa-mara.git ~/pwa-mara
+git clone https://github.com/Syahmiaizad94/PWA-MARA.git ~/pwa-mara
 cd ~/pwa-mara/docs/self-host
 ```
 
