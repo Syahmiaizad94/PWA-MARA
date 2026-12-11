@@ -54,3 +54,7 @@ Tetapkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` dalam tetapan p
 
 Dalam Supabase > Authentication > URL Configuration, tetapkan **Site URL** kepada URL Vercel
 supaya pautan pengesahan emel kembali ke app.
+
+## Self-host Supabase (pelayan MARA sendiri)
+
+Panduan langkah demi langkah dan skrip untuk pindah backend dari Supabase cloud ke pelayan sendiri: [docs/self-host/README.md](docs/self-host/README.md)
